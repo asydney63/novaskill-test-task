@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+.env
+credentials/
+/data/
+telegram-bot/data/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
