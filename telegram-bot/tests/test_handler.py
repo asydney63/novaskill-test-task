@@ -18,7 +18,8 @@ def test_saved(tmp_path):
     assert "сохранён" in out.reply
     row = s.read_all()[1]
     assert row[1:] == ["ivan@example.com", "42", "@alex"]
-    assert row[0].endswith("+08:00")
+    import re
+    assert re.fullmatch(r"\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2}", row[0]), row[0]
 
 
 def test_not_email(tmp_path):

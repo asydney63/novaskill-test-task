@@ -26,8 +26,8 @@ class Record:
 
 
 def now_iso(tz_name: str = "UTC") -> str:
-    """Текущее время в ISO 8601 с указанием смещения, например 2026-12-17T13:30:00+08:00."""
-    return datetime.now(ZoneInfo(tz_name)).replace(microsecond=0).isoformat()
+    """Текущее время в понятном виде ДД.ММ.ГГГГ ЧЧ:ММ:СС, например 17.12.2026 15:11:48."""
+    return datetime.now(ZoneInfo(tz_name)).strftime("%d.%m.%Y %H:%M:%S")
 
 
 class Storage(ABC):

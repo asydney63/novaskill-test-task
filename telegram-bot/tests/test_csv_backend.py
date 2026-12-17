@@ -4,7 +4,7 @@ from iloyou_bot.storage import HEADER, CsvStorage, Record, build_storage, now_is
 
 
 def rec(email, uid="1", username="@u"):
-    return Record(timestamp="2026-12-17T13:30:00+08:00", email=email, user_id=uid, username=username)
+    return Record(timestamp="17.12.2026 13:30:00", email=email, user_id=uid, username=username)
 
 
 def test_creates_file_with_header(tmp_path):
@@ -21,7 +21,7 @@ def test_append_and_list(tmp_path):
     s.append([rec("a@b.com"), rec("c@d.org", "2", "")])
     assert s.list_emails() == ["a@b.com", "c@d.org"]
     rows = s.read_all()
-    assert rows[1] == ["2026-12-17T13:30:00+08:00", "a@b.com", "1", "@u"]
+    assert rows[1] == ["17.12.2026 13:30:00", "a@b.com", "1", "@u"]
     assert rows[2][3] == ""
 
 
@@ -63,7 +63,15 @@ def test_build_storage_unknown():
         build_storage("mysql")
 
 
-def test_now_iso_has_offset():
+def test_now_iso_human_readable():
+    import re
     ts = now_iso("Asia/Makassar")
-    assert ts.endswith("+08:00")
-    assert now_iso("UTC").endswith("+00:00")
+    assert re.fullmatch(r"\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2}", ts), ts
+
+
+def test_now_iso_uses_timezone():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    ts = datetime.strptime(now_iso("Asia/Makassar"), "%d.%m.%Y %H:%M:%S")
+    ref = datetime.now(ZoneInfo("Asia/Makassar")).replace(tzinfo=None)
+    assert abs((ref - ts).total_seconds()) < 5
